@@ -419,7 +419,6 @@ footer{padding:50px 0 70px;font-size:14px;color:var(--mut)}
 <tr><th scope="row">Recovery instruction</th><td>The recovery policy is trained and prompted with an instruction describing the fix instead of the task instruction; at test time a small open vision-language model picks it.</td><td>Does telling the policy what to fix help?</td></tr>
 <tr><th scope="row">Learned failure detector</th><td>An open vision-language model that watches for failure replaces the stall rule.</td><td>Can a smarter trigger hand over sooner, and stop interrupting π0.5 when it would succeed?</td></tr>
 <tr><th scope="row">Data scale</th><td>Train on 25%, 50% and 100% of the 172 demos, then on a larger collection.</td><td>Do rescues keep rising with more data, including for rare failure types?</td></tr>
-<tr><th scope="row">Recover, then hand back</th><td>Train only on the recovery part; once the scene is fixed, control returns to π0.5.</td><td>Is it better for π0.5 to finish its own task?</td></tr>
 <tr><th scope="row">Held-out tasks</th><td>Train on about 80% of the tasks; test on the rest.</td><td>Do recovery skills transfer to tasks with no recovery demos?</td></tr>
 <tr><th scope="row">Held-out setting</th><td>Leave one setting's demos (for example, object swaps) out of training.</td><td>Do they transfer to a new kind of perturbation?</td></tr>
 </tbody></table></div>
