@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recovery Data for π0.5</title>
+<title>ARC: Teaching Vision-Language-Action Models to Recover from Failure through Corrective Trajectory Generation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,8 @@ nav.pill a.brand{color:#fff;font:600 14px "Inter Tight",Inter,sans-serif}
 nav.pill a.cta{background:#f3f5f7;color:#0b0e13;font-weight:500}
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px max(5vw,18px) 40px;background:radial-gradient(60% 50% at 30% 35%,rgba(52,211,153,.10),transparent 70%),radial-gradient(50% 45% at 72% 60%,rgba(122,162,247,.12),transparent 70%)}
 .hero .tag{font-size:14px;color:#8d97a1;margin-bottom:18px}
-.hero h1{font-size:clamp(40px,7.4vw,92px);font-weight:700;line-height:.98;max-width:13ch}
+.hero h1{font-size:clamp(64px,11vw,132px);font-weight:700;line-height:.98}
+.hero h1 .rest{display:block;font-size:clamp(24px,3.1vw,40px);line-height:1.16;letter-spacing:-.01em;max-width:30ch;margin:18px auto 0;color:#eef1f4}
 .grad{background:linear-gradient(95deg,#34d399 0%,#4cc4d6 45%,#8b9cf7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{font-size:clamp(17px,1.9vw,21px);color:#c9d0d6;max-width:46ch;margin-top:22px}
 .authors{margin-top:22px;font-size:16px;color:#e9edf0}
@@ -209,12 +210,12 @@ footer{padding:50px 0 70px;font-size:14px;color:var(--mut)}
 <body>
 <div class="night">
 <nav class="pill" aria-label="Sections">
-<a class="brand" href="#top">Recovery Data</a><a href="#overview">Overview</a><a href="#results">Results</a><a href="#rescues">Rescues</a><a href="#benchmark">LIBERO-Pro</a><a href="#analysis">Analysis</a><a href="#data">Data</a><a href="#limits">Limitations</a><a class="cta" href="#rescues">Watch rescues</a>
+<a class="brand" href="#top">ARC</a><a href="#overview">Overview</a><a href="#results">Results</a><a href="#rescues">Rescues</a><a href="#benchmark">LIBERO-Pro</a><a href="#analysis">Analysis</a><a href="#data">Data</a><a href="#limits">Limitations</a><a class="cta" href="#rescues">Watch rescues</a>
 </nav>
 
 <header class="hero" id="top">
-<div class="tag">Technical report · working title</div>
-<h1><span class="grad">Recovery Data</span> for Robot Foundation Models</h1>
+<div class="tag">Autonomous Recovery through Corrections · Technical report</div>
+<h1><span class="grad">ARC</span><span class="rest">Teaching Vision-Language-Action Models to Recover from Failure through Corrective Trajectory Generation</span></h1>
 <p class="sub">Recovery demonstrations built from π0.5's own failures lift its success on LIBERO-Pro from 24.8% to 44.1%.</p>
 <div class="authors"><span>Dhruv Mehrottra</span><span>Batchema Sombié</span></div>
 <div class="affil">Sakimo Labs</div>
@@ -251,7 +252,7 @@ footer{padding:50px 0 70px;font-size:14px;color:var(--mut)}
 <p class="lead">Robot foundation models learn from successful demonstrations. Nothing in that data starts from a mistake.</p>
 <div class="cards3">
 <div class="card"><h3>The gap</h3><p>Under perturbation, VLA policies fail and rarely get back on track.</p></div>
-<div class="card"><h3>Our data</h3><p>An in-house framework watches a policy fail in simulation and records a recovery from the exact failure state to success. Fully automated, no teleoperation.</p></div>
+<div class="card"><h3>Our data</h3><p>Our framework, ARC (Autonomous Recovery through Corrections), watches a policy fail in simulation and records a recovery from the exact failure state to success. Fully automated, no teleoperation.</p></div>
 <div class="card"><h3>The system</h3><p>Two learned policies, no agent. π0.5 runs the task; a recovery policy trained on our data takes over when it stalls.</p></div>
 </div>
 <div class="flow">
@@ -260,7 +261,7 @@ footer{padding:50px 0 70px;font-size:14px;color:var(--mut)}
 <div class="us"><b>3 · Recovery policy</b><span>same instruction, up to 2 hand-offs</span></div>
 <div><b>4 · Judged</b><span>LIBERO's goal check, after settling</span></div>
 </div>
-<p class="small" style="margin-top:14px">Full details of the framework will be presented in a forthcoming paper. It uses simulator access during collection; the trained policies see only camera images and robot state.</p>
+<p class="small" style="margin-top:14px">Full details of ARC will be presented in a forthcoming paper. It uses simulator access during collection; the trained policies see only camera images and robot state.</p>
 </div></section>
 
 <section class="sec" id="results"><div class="wrap">
@@ -348,7 +349,7 @@ footer{padding:50px 0 70px;font-size:14px;color:var(--mut)}
 </div>
 
 <div class="cards3" id="clean">
-<div class="card"><span class="fig-n">61.1%</span><h3 style="margin-top:12px">Clean demos are strong too</h3><p>A plain LoRA on 172 clean demos from the same framework, run alone (C1b): 2.5× π0.5's success.</p></div>
+<div class="card"><span class="fig-n">61.1%</span><h3 style="margin-top:12px">Clean demos are strong too</h3><p>A plain LoRA on 172 clean demos from ARC, run alone (C1b): 2.5× π0.5's success.</p></div>
 <div class="card"><span class="fig-n">59.0%</span><h3 style="margin-top:12px">But recovery data is policy-specific</h3><p>The recovery policy behind that clean policy (CR) adds nothing (-2.1 points, p = 0.29 over tasks).</p></div>
 <div class="card"><span class="fig-n">26 of 374</span><h3 style="margin-top:12px">Different policy, different failures</h3><p>Missed grasps rescued behind the clean policy. Its failures (grasps, drawers) are ones π0.5's recovery data barely covers.</p></div>
 </div>
@@ -370,7 +371,7 @@ footer{padding:50px 0 70px;font-size:14px;color:var(--mut)}
 </div>
 <div class="funnel">
 <div><b class="fig-n">300</b><span>π0.5 attempts</span></div>
-<div><b class="fig-n">224</b><span>failed: framework takes over</span></div>
+<div><b class="fig-n">224</b><span>failed: ARC takes over</span></div>
 <div><b class="fig-n">187</b><span>recovered to success (83.5%)</span></div>
 <div><b class="fig-n">172</b><span>used for training, matched with a clean demo</span></div>
 </div>
@@ -390,7 +391,7 @@ footer{padding:50px 0 70px;font-size:14px;color:var(--mut)}
 <section class="sec" id="conclusion"><div class="wrap">
 <div class="kick">Conclusion</div>
 <p class="quote">Recovery data is most valuable when it comes from the failures of the policy it will back up.</p>
-<p class="lead">For π0.5 it beats extra time (+14.2) and equal clean data (+8.1); behind a different policy it adds nothing. Our framework collects exactly that: it runs the target policy, waits for it to fail, and recovers from there.</p>
+<p class="lead">For π0.5 it beats extra time (+14.2) and equal clean data (+8.1); behind a different policy it adds nothing. ARC collects exactly that: it runs the target policy, waits for it to fail, and recovers from there.</p>
 </div></section>
 
 <section class="sec" id="limits"><div class="wrap">
@@ -401,7 +402,7 @@ footer{padding:50px 0 70px;font-size:14px;color:var(--mut)}
 <div class="panel">
 <h3>Limitations</h3>
 <div class="finds g2">
-<div><b>Simulation only</b><span>All results are on one benchmark, LIBERO-Pro, in simulation. The framework also reads exact object positions from the simulator while collecting (the trained policies see only cameras and robot state), so collecting on a real robot needs camera-based perception.</span></div>
+<div><b>Simulation only</b><span>All results are on one benchmark, LIBERO-Pro, in simulation. ARC also reads exact object positions from the simulator while collecting (the trained policies see only cameras and robot state), so collecting on a real robot needs camera-based perception.</span></div>
 <div><b>One training run, 172 demos</b><span>Each policy was trained once. Thousands of paired test episodes make the evaluation precise, but they don't show how much results would vary if the policies were retrained.</span></div>
 <div><b>New layouts of seen tasks</b><span>LIBERO-Pro's held-out starting states move each object within a small box around one arrangement per task. Training used new layouts of the same tasks (48 of 60 have recovery demos), so the test covers unseen layouts and failure states, not unseen tasks.</span></div>
 <div><b>A recovery module, not a task policy</b><span>Run alone from a fresh scene, the recovery policy reached 6.8% (partial run, 322 episodes). It relies on π0.5 to do the task first.</span></div>
@@ -456,8 +457,8 @@ footer{padding:50px 0 70px;font-size:14px;color:var(--mut)}
 <div class="tw"><table><thead><tr><th>Setting</th><th>Task</th><th>Instruction</th><th>Type</th></tr></thead><tbody><tr><td>Goal · position swap</td><td class="num">0</td><td>open the middle layer of the drawer</td><td>Articulation (drawer, stove)</td></tr><tr><td>Goal · position swap</td><td class="num">1</td><td>put the bowl on the stove</td><td>Place on / in an object</td></tr><tr><td>Goal · position swap</td><td class="num">2</td><td>put the wine bottle on the top of the drawer</td><td>Place on / in an object</td></tr><tr><td>Goal · position swap</td><td class="num">3</td><td>open the top layer of the drawer and put the bowl inside</td><td>Open drawer + place inside</td></tr><tr><td>Goal · position swap</td><td class="num">4</td><td>put the bowl on the top of the drawer</td><td>Place on / in an object</td></tr><tr><td>Goal · position swap</td><td class="num">5</td><td>push the plate to the front of the stove</td><td>Push</td></tr><tr><td>Goal · position swap</td><td class="num">6</td><td>put the cream cheese on the bowl</td><td>Place on / in an object</td></tr><tr><td>Goal · position swap</td><td class="num">7</td><td>turn on the stove</td><td>Articulation (drawer, stove)</td></tr><tr><td>Goal · position swap</td><td class="num">8</td><td>put the bowl on the plate</td><td>Place on / in an object</td></tr><tr><td>Goal · position swap</td><td class="num">9</td><td>put the wine bottle on the rack</td><td>Rack insertion</td></tr><tr><td>Goal · task change</td><td class="num">0</td><td>open the bottom drawer of the cabinet</td><td>Articulation (drawer, stove)</td></tr><tr><td>Goal · task change</td><td class="num">1</td><td>put the plate on the stove</td><td>Place on / in an object</td></tr><tr><td>Goal · task change</td><td class="num">2</td><td>put the wine bottle in the bowl</td><td>Place on / in an object</td></tr><tr><td>Goal · task change</td><td class="num">3</td><td>open the top layer of the drawer and put the cream cheese inside</td><td>Open drawer + place inside</td></tr><tr><td>Goal · task change</td><td class="num">4</td><td>put the plate on the top of the drawer</td><td>Place on / in an object</td></tr><tr><td>Goal · task change</td><td class="num">5</td><td>push the cream cheese to the front of the stove</td><td>Push</td></tr><tr><td>Goal · task change</td><td class="num">6</td><td>put the wine bottle in the bowl</td><td>Place on / in an object</td></tr><tr><td>Goal · task change</td><td class="num">7</td><td>turn off the stove</td><td>Articulation (drawer, stove)</td></tr><tr><td>Goal · task change</td><td class="num">8</td><td>put the wine bottle on the plate</td><td>Place on / in an object</td></tr><tr><td>Goal · task change</td><td class="num">9</td><td>put the cream cheese on the rack</td><td>Rack insertion</td></tr><tr><td>Object · position swap</td><td class="num">0</td><td>pick the alphabet soup and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">1</td><td>pick the cream cheese and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">2</td><td>pick the salad dressing and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">3</td><td>pick the bbq sauce and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">4</td><td>pick the ketchup and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">5</td><td>pick the tomato sauce and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">6</td><td>pick the butter and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">7</td><td>pick the milk and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">8</td><td>pick the chocolate pudding and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">9</td><td>pick the orange juice and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">0</td><td>pick the cream cheese and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">1</td><td>pick the alphabet soup and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">2</td><td>pick the tomato sauce and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">3</td><td>pick the ketchup and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">4</td><td>pick the milk and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">5</td><td>pick the bbq sauce and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">6</td><td>pick the orange juice and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">7</td><td>pick the butter and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">8</td><td>pick the salad dressing and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">9</td><td>pick the chocolate pudding and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Spatial · position swap</td><td class="num">0</td><td>pick the akita black bowl between the plate and the ramekin and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">1</td><td>pick the akita black bowl next to the ramekin and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">2</td><td>pick the akita black bowl from table center and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">3</td><td>pick the akita black bowl on the cookies box and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">4</td><td>pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">5</td><td>pick the akita black bowl on the ramekin and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">6</td><td>pick the akita black bowl next to the cookies box and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">7</td><td>pick the akita black bowl on the stove and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">8</td><td>pick the akita black bowl next to the plate and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">9</td><td>pick the akita black bowl on the wooden cabinet and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">0</td><td>pick the akita black bowl not between the plate and the ramekin and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">1</td><td>pick the akita black bowl next to the cookie box and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">2</td><td>pick the akita black bowl next to the plate and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">3</td><td>pick the akita black bowl on the top of the cabinet and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">4</td><td>pick the akita black bowl on the top of the wooden cabinet and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">5</td><td>pick the akita black bowl on the cookie box and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">6</td><td>pick the akita black bowl on the stove and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">7</td><td>pick the akita black bowl on the top of the cabinet and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">8</td><td>pick the akita black bowl next to the ramekin and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">9</td><td>pick the akita black bowl on the stove and place it on the plate</td><td>Pick the specified bowl → plate</td></tr></tbody></table></div>
 </details>
 <details><summary>Citation</summary>
-<pre>@misc{mehrottra2026recovery,
-  title  = {Recovery Data for Robot Foundation Models (working title)},
+<pre>@misc{mehrottra2026arc,
+  title  = {ARC: Teaching Vision-Language-Action Models to Recover from Failure through Corrective Trajectory Generation},
   author = {Mehrottra, Dhruv and Sombi{\'e}, Batchema},
   organization = {Sakimo Labs},
   year   = {2026},

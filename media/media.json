@@ -114,7 +114,7 @@
    "episode": "libero_goal_swap-t1-c1",
    "file": "c_bowl_stove.mp4",
    "frames": 943,
-   "desc": "\u03c00.5 drops the bowl beside the stove; the framework's recovery picks it up and puts it on the stove.",
+   "desc": "\u03c00.5 drops the bowl beside the stove; ARC's recovery picks it up and puts it on the stove.",
    "language": "put the bowl on the stove",
    "failure": "drop_in_transport"
   },
