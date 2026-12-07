@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovery Data for π0.5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f1,#0b0e13);--card:light-dark(#ffffff,#11161d);--ink:light-dark(#15171b,#e8ebee);--mut:light-dark(#62686e,#98a1aa);--rule:light-dark(#e3e1d9,#1e252e);--acc:light-dark(#0a9a66,#34d399);--accd:light-dark(#087a52,#6ee7b7);--blue:light-dark(#3f73d9,#7aa2f7);--g1:light-dark(#d6d8d9,#2a3139);--g2:light-dark(#a3a8ad,#56606b);--bad:light-dark(#c2405b,#fb7c94)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--accd)}
+h1,h2,h3,.fig-n{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:600;line-height:1.05}
+h3{font-size:19px;font-weight:600;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.sec{padding:clamp(64px,9vw,120px) 0 0}
+.kick{font-size:14px;font-weight:500;color:var(--accd);margin-bottom:12px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:60ch;margin-top:14px}
+.mut{color:var(--mut)}
+.small{font-size:14px;color:var(--mut)}
+
+/* night zone: hero + scrollytelling, dark in both themes */
+.night{--ink:#eef1f4;--mut:#99a3ad;--rule:#1d242d;background:#07090d;color:var(--ink);position:relative}
+nav.pill{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:2px;align-items:center;padding:5px;border:1px solid #232b35;border-radius:999px;background:rgba(12,15,20,.78);backdrop-filter:blur(10px);max-width:calc(100vw - 24px);overflow-x:auto;white-space:nowrap}
+@media(min-width:900px){nav.pill{position:fixed}}
+nav.pill a{flex:none;color:#aab3bc;text-decoration:none;font-size:14px;padding:8px 13px;border-radius:999px}
+nav.pill a:hover{color:#fff}
+nav.pill a.brand{color:#fff;font:600 14px "Inter Tight",Inter,sans-serif}
+nav.pill a.cta{background:#f3f5f7;color:#0b0e13;font-weight:500}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px max(5vw,18px) 40px;background:radial-gradient(60% 50% at 30% 35%,rgba(52,211,153,.10),transparent 70%),radial-gradient(50% 45% at 72% 60%,rgba(122,162,247,.12),transparent 70%)}
+.hero .tag{font-size:14px;color:#8d97a1;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,7.4vw,92px);font-weight:700;line-height:.98;max-width:13ch}
+.grad{background:linear-gradient(95deg,#34d399 0%,#4cc4d6 45%,#8b9cf7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(17px,1.9vw,21px);color:#c9d0d6;max-width:46ch;margin-top:22px}
+.authors{margin-top:22px;font-size:16px;color:#e9edf0}
+.authors span+span::before{content:"·";color:#69737d;margin:0 10px}
+.affil{margin-top:6px;font-size:14px;color:#9aa4ae;letter-spacing:.02em}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #2a323c;color:#e9edf0;text-decoration:none;font-size:15px;font-weight:500}
+.btn.solid{background:#f3f5f7;color:#0b0e13;border-color:#f3f5f7}
+.btn.off{color:#79838d}
+.cue{margin-top:clamp(40px,8vh,90px);font-size:14px;color:#8d97a1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue i{width:1px;height:38px;background:linear-gradient(#8d97a1,transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+@media(prefers-reduced-motion:reduce){.cue i{animation:none}}
+
+.scrolly{height:380vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1180px;margin:0 auto;padding:72px max(5vw,18px) 28px}
+.screen{position:relative;width:min(100%,74svh);justify-self:center}
+.screen canvas{display:block;width:100%;aspect-ratio:1;border-radius:18px;background:#0f1318;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px #1d242d}
+.ctl{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(7,9,13,.72);backdrop-filter:blur(6px);font-size:13.5px;font-weight:500;color:#fff}
+.ctl b{width:9px;height:9px;border-radius:50%;background:#7aa2f7;transition:background .25s}
+.stepc{position:absolute;top:14px;right:14px;padding:6px 12px;border-radius:999px;background:rgba(7,9,13,.72);font-size:13px;color:#c9d0d6;font-variant-numeric:tabular-nums}
+.wristl{position:absolute;right:calc(3% + 8px);bottom:calc(3% + 30px);font-size:11.5px;color:#fff;background:rgba(7,9,13,.6);padding:2px 7px;border-radius:6px}
+.tl{display:flex;gap:3px;height:6px;margin-top:16px}
+.tl span{position:relative;border-radius:3px;background:#1c232c;overflow:hidden}
+.tl span i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0)}
+.beats{list-style:none;margin:0;padding:0;display:grid;gap:clamp(14px,2.6vh,26px)}
+.beats li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 14px;opacity:.32;transition:opacity .35s}
+.beats li.on{opacity:1}
+.beats .n{grid-row:span 2;width:34px;height:34px;border-radius:50%;border:1px solid #2f3843;display:grid;place-items:center;font:600 14px "Inter Tight",sans-serif;color:#c9d0d6}
+.beats li.on .n{border-color:currentColor}
+.beats h3{font-size:clamp(19px,2vw,24px);color:#fff}
+.beats p{font-size:15.5px;color:#a3adb7}
+.done{margin-top:clamp(18px,3vh,30px);display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:rgba(52,211,153,.12);color:#6ee7b7;font-weight:500;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.done.on{opacity:1;transform:none}
+.k1{color:#7aa2f7}.k2{color:#f0b35a}.k3{color:#34d399}.k4{color:#34d399}
+
+/* paper sections */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.stat{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:26px 22px 24px}
+.fig-n{display:block;font-size:clamp(32px,3.6vw,46px);font-weight:600;line-height:1;color:var(--ink)}
+.stat.us .fig-n{color:var(--accd)}
+.stat span{display:block;font-size:14.5px;color:var(--mut);margin-top:14px;line-height:1.5;max-width:18ch}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:28px 26px}
+.card h3{margin-bottom:10px}
+.card p{font-size:15.5px;line-height:1.65;color:var(--mut)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--card)}
+.flow div{padding:20px 22px;border-left:1px solid var(--rule)}
+.flow div:first-child{border-left:0}
+.flow b{display:block;font:600 15px "Inter Tight",sans-serif}
+.flow span{display:block;font-size:14px;line-height:1.55;color:var(--mut);margin-top:4px}
+.flow .us b{color:var(--accd)}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:clamp(20px,3.4vw,40px);margin-top:28px}
+.panel h3{margin-bottom:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(12em,19em) minmax(0,1fr) 3.6em;gap:16px;align-items:center;font-size:15px}
+.bars{gap:14px}
+.bar .t{height:24px;background:var(--bg);border-radius:0 5px 5px 0}
+.bar .f{height:100%;background:var(--g2);border-radius:0 5px 5px 0}
+.bar.us{font-weight:600}.bar.us .f{background:var(--acc)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.cap{font-size:14px;line-height:1.6;color:var(--mut);margin-top:18px;max-width:78ch}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--rule);text-align:left}
+thead th{font-size:13px;color:var(--mut);font-weight:500}
+.tn td,.tn thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.us{color:var(--accd);font-weight:600}
+td.best{font-weight:600}
+tr.all th,tr.all td{font-weight:600;border-top:1px solid var(--g2)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.key{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mut);margin:6px 0 4px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.q{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:26px}
+.q-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.q .ask{font:600 19px/1.3 "Inter Tight",sans-serif}
+.q .ans{display:flex;align-items:baseline;gap:14px;margin:18px 0 4px;flex-wrap:wrap}
+.q .ci{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.q .no{flex:none;font:600 13px Inter,sans-serif;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--accd)}
+.q .d{font:600 38px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.q p{font-size:15px;line-height:1.6;color:var(--mut);margin-top:12px;max-width:44ch}
+.car{margin-top:30px}
+.car-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.car-nav{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.car-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.car-nav button:focus-visible,.track:focus-visible,.play:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.track{display:grid;align-items:start;grid-auto-flow:column;grid-auto-columns:100%;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}
+.track::-webkit-scrollbar{display:none}
+.slide{scroll-snap-align:start;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:clamp(14px,2vw,22px)}
+.slide-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.slide-h h3{font-size:clamp(18px,2vw,22px)}
+.slide-h .small{display:block;margin-top:2px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.vnote{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:24px;border:1px dashed var(--rule);border-radius:12px;font-size:15px;line-height:1.55}
+.vnote b{font:600 15px "Inter Tight",sans-serif}.vnote span{color:var(--mut)}
+.vid{margin:0}
+.vid video{display:block;width:100%;aspect-ratio:512/304;background:#151a20;border-radius:12px}
+.vid figcaption{font-size:13.5px;color:var(--mut);margin-top:7px;display:flex;align-items:center;gap:8px}
+.vid figcaption i{width:9px;height:9px;border-radius:50%;background:var(--g2);flex:none}
+.vid.us figcaption i{background:var(--acc)}
+.play{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.slide p.d{font-size:14.5px;color:var(--mut);margin-top:10px;max-width:80ch}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border-radius:16px;overflow:hidden;margin-top:30px}
+.split div{background:var(--card);padding:20px}
+.split div:last-child{background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.split b{display:block;font:600 18px "Inter Tight",sans-serif}
+.split span{font-size:14.5px;color:var(--mut)}
+.funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.funnel div{border-top:2px solid var(--acc);padding-top:12px}
+.funnel span{display:block;font-size:14px;line-height:1.5;color:var(--mut);margin-top:8px}
+.sets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:36px}
+.sets figure{margin:0}
+.sets img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.sets figcaption{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.45}
+.sets b{display:block;color:var(--ink);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:40px}
+.facts div{padding:18px 0;border-top:1px solid var(--rule)}
+.facts b{display:block;font-weight:600;font-size:15px}
+.facts span{display:block;font-size:14.5px;line-height:1.6;color:var(--mut);margin-top:3px}
+.coll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.coll p{font-size:13.5px;color:var(--mut);margin-top:6px}
+.finds{display:grid;gap:22px;align-content:start}
+.finds b{display:block;font:600 16px/1.35 "Inter Tight",sans-serif;margin-bottom:5px}
+.finds span{display:block;font-size:15px;line-height:1.6;color:var(--mut)}
+.finds.g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 52px;margin-top:6px}
+.abl{font-size:15px}.abl tbody th{font:600 15px/1.4 "Inter Tight",sans-serif;width:22%;vertical-align:top}
+.abl td{vertical-align:top;line-height:1.55}.abl td:last-child{color:var(--mut);width:34%}
+.bench td,.bench thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bench th[scope=row]{font-weight:500;min-width:15em}
+.bench .src{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:2px}
+.bench tr.grp th{padding-top:26px;font-size:13px;font-weight:600;color:var(--mut);border-bottom:1px solid var(--g2)}
+.bench tr.us th,.bench tr.us td{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.bench tr.us th{color:var(--accd);font-weight:600}
+.bench td.avg{font-weight:600}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:8px 11px;border-radius:9px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;transition:opacity .12s}
+.tip b{display:block;font-weight:600}
+.tip.on{opacity:1}
+.quote{font:600 clamp(26px,3.6vw,42px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
+ul.tight{margin:12px 0 0;padding-left:18px}
+ul.tight li{margin:10px 0;font-size:15.5px;line-height:1.6}
+details{border-top:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details .tw{margin-top:12px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--rule);padding:14px;border-radius:12px;font-size:13px}
+footer{padding:50px 0 70px;font-size:14px;color:var(--mut)}
+@media(max-width:980px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sets{grid-template-columns:repeat(3,minmax(0,1fr))}.coll{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  .stage{grid-template-columns:minmax(0,1fr);align-content:center;gap:18px;padding-top:24px}
+  .screen{width:min(100%,50svh)}
+  .beats li{display:none}.beats li.on{display:grid}
+  .cards3,.two,.qs,.facts,.finds.g2{grid-template-columns:minmax(0,1fr)}
+  .flow,.funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow div:nth-child(3){border-left:0}.flow div:nth-child(n+3){border-top:1px solid var(--rule)}
+}
+@media(max-width:600px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .sets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bar{grid-template-columns:minmax(7em,9em) minmax(0,1fr) 3.3em;font-size:14px}
+  table{font-size:13px}th,td{padding:7px 5px}
+  .fig{min-height:290px}
+  .abl thead{display:none}.abl tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .abl tbody th,.abl td,.abl td:last-child{display:block;width:auto;border:0;padding:3px 0;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="night">
+<nav class="pill" aria-label="Sections">
+<a class="brand" href="#top">Recovery Data</a><a href="#overview">Overview</a><a href="#results">Results</a><a href="#rescues">Rescues</a><a href="#benchmark">LIBERO-Pro</a><a href="#analysis">Analysis</a><a href="#data">Data</a><a href="#limits">Limitations</a><a class="cta" href="#rescues">Watch rescues</a>
+</nav>
+
+<header class="hero" id="top">
+<div class="tag">Technical report · working title</div>
+<h1><span class="grad">Recovery Data</span> for Robot Foundation Models</h1>
+<p class="sub">Recovery demonstrations built from π0.5's own failures lift its success on LIBERO-Pro from 24.8% to 44.1%.</p>
+<div class="authors"><span>Dhruv Mehrottra</span><span>Batchema Sombié</span></div>
+<div class="affil">Sakimo Labs</div>
+<div class="btns"><a class="btn solid" href="#results">Results</a><a class="btn" href="#rescues">▶ Rescues</a><span class="btn off">Paper · coming soon</span></div>
+<div class="cue">Scroll to watch a rescue<i></i></div>
+</header>
+
+<section class="scrolly" id="scrolly" aria-label="A held-out episode: π0.5 fails, the recovery policy completes the task">
+<div class="stage">
+<div class="screen">
+<canvas id="cv" role="img" aria-label="Agent camera view of the episode, scrubbed by scrolling"></canvas>
+<div class="ctl"><b id="ctlDot"></b><span id="ctlTxt">π0.5 · task</span></div>
+<div class="stepc" id="stepc"></div>
+<div class="wristl">wrist camera</div>
+<div class="tl" id="tl"></div>
+</div>
+<div>
+<ol class="beats" id="beats">
+<li class="on k1"><span class="n">1</span><h3>π0.5 attempts the task</h3><p>“Pick the chocolate pudding and place it in the basket”. A held-out initial state from LIBERO-Pro.</p></li>
+<li class="k2"><span class="n">2</span><h3>It fails and stalls</h3><p>It puts the wrong box in the basket. No progress for 50 steps, so control is handed over.</p></li>
+<li class="k3"><span class="n">3</span><h3>The recovery policy takes over</h3><p>Same instruction, same cameras. Fine-tuned on 172 recovery demonstrations.</p></li>
+<li class="k4"><span class="n">4</span><h3>Task complete</h3><p>The chocolate pudding is dropped in the basket, judged after the scene settles.</p></li>
+</ol>
+<div class="done" id="done">✓ Recovered · held-out initial state</div>
+</div>
+</div>
+</section>
+</div>
+
+<main>
+<section class="sec" id="overview"><div class="wrap">
+<div class="kick">Overview</div>
+<h2>Failures are the missing data</h2>
+<p class="lead">Robot foundation models learn from successful demonstrations. Nothing in that data starts from a mistake.</p>
+<div class="cards3">
+<div class="card"><h3>The gap</h3><p>Under perturbation, VLA policies fail and rarely get back on track.</p></div>
+<div class="card"><h3>Our data</h3><p>An in-house framework watches a policy fail in simulation and records a recovery from the exact failure state to success. Fully automated, no teleoperation.</p></div>
+<div class="card"><h3>The system</h3><p>Two learned policies, no agent. π0.5 runs the task; a recovery policy trained on our data takes over when it stalls.</p></div>
+</div>
+<div class="flow">
+<div><b>1 · π0.5 attempts</b><span>benchmark's standard time</span></div>
+<div><b>2 · Hand-off rule</b><span>no progress for 50 steps, or time is up</span></div>
+<div class="us"><b>3 · Recovery policy</b><span>same instruction, up to 2 hand-offs</span></div>
+<div><b>4 · Judged</b><span>LIBERO's goal check, after settling</span></div>
+</div>
+<p class="small" style="margin-top:14px">Full details of the framework will be presented in a forthcoming paper. It uses simulator access during collection; the trained policies see only camera images and robot state.</p>
+</div></section>
+
+<section class="sec" id="results"><div class="wrap">
+<div class="kick">Results</div>
+<h2>π0.5 succeeds 1.78× as often</h2>
+<p class="lead">2,950 held-out episodes per system: 6 perturbation settings, 59 tasks, 50 official initial states each. Every system runs the same episodes.</p>
+<div class="stats">
+<div class="stat us"><b class="fig-n">1.78×</b><span>success: 24.8% → 44.1%</span></div>
+<div class="stat us"><b class="fig-n">+14.2</b><span>points over π0.5 given the same total time</span></div>
+<div class="stat us"><b class="fig-n">+8.1</b><span>points over equal clean data</span></div>
+<div class="stat us"><b class="fig-n">1.8×</b><span>more failures rescued than extra time rescues</span></div>
+</div>
+<div class="panel">
+<h3>Success rate, all 59 tasks</h3>
+<div class="bars" id="bars"></div>
+<p class="cap">B1: π0.5 alone with the same total time. C1a: same system, backup trained on an equal number of clean demos. UB: hand-off only when the simulator confirms a failure.</p>
+</div>
+<div class="panel">
+<h3>By setting</h3>
+<div class="tw"><table class="tn"><thead><tr><th>Setting</th><th>B0 · π0.5</th><th>B1 · same time</th><th>C1a · clean backup</th><th>M · recovery</th><th>UB · oracle</th></tr></thead><tbody><tr><th scope="row">Object · position swap</th><td class="">16.4</td><td class="">20.2</td><td class="">23.2</td><td class=" us">33.6</td><td class="best">34.2</td></tr><tr><th scope="row">Object · task change</th><td class="">9.4</td><td class="">18.8</td><td class="">26.2</td><td class="best us">37.0</td><td class="">36.6</td></tr><tr><th scope="row">Goal · position swap</th><td class="">30.2</td><td class="">34.4</td><td class="">34.0</td><td class=" us">44.4</td><td class="best">45.6</td></tr><tr><th scope="row">Goal · task change</th><td class="">15.6</td><td class="best">24.4</td><td class="">18.7</td><td class=" us">17.1</td><td class="">16.4</td></tr><tr><th scope="row">Spatial · position swap</th><td class="">37.2</td><td class="">42.6</td><td class="">56.0</td><td class=" us">63.0</td><td class="best">65.0</td></tr><tr><th scope="row">Spatial · task change</th><td class="">39.2</td><td class="">38.0</td><td class="">55.8</td><td class="best us">66.6</td><td class="">64.0</td></tr><tr class="all"><th scope="row">All 59 tasks</th><td class="">24.8</td><td class="">29.8</td><td class="">35.9</td><td class="us">44.1</td><td class="">44.1</td></tr></tbody></table></div>
+</div>
+<div class="panel">
+<h3 style="margin-bottom:8px">Better on 46 tasks, worse on 10</h3>
+<div class="key"><span><i style="background:var(--g2)"></i>B1 · π0.5, same time</span><span><i style="background:var(--acc)"></i>M · π0.5 + recovery policy</span></div>
+<div class="fig" id="tasks"><div class="tip" id="ttip"></div></div>
+<p class="cap">The recovery policy turns 555 of π0.5's 2,205 failed attempts into successes (25.2%); extra time alone rescues 304 (13.8%).</p>
+</div>
+</div></section>
+
+<section class="sec" id="controls"><div class="wrap">
+<div class="kick">Controls</div>
+<h2>What each test rules out</h2>
+<p class="lead">Each control changes one thing. Paired on the same episodes, with 95% confidence intervals over tasks.</p>
+<div class="qs">
+<div class="q"><div class="q-top"><div class="ask">Is the gain just extra time?</div><span class="no">No</span></div><div class="ans"><span class="d">+14.2</span><span class="ci">points · 95% CI [+8.8, +19.7] · M vs B1</span></div><p>Same total time; only the recovery policy differs.</p></div>
+<div class="q"><div class="q-top"><div class="ask">Would any in-domain data do?</div><span class="no">No</span></div><div class="ans"><span class="d">+8.1</span><span class="ci">points · 95% CI [+4.2, +12.5] · M vs C1a</span></div><p>Same system, recipe, data size and scenes; only the backup's data differs.</p></div>
+<div class="q"><div class="q-top"><div class="ask">Is the hand-off rule the bottleneck?</div><span class="no">No</span></div><div class="ans"><span class="d">+0.0</span><span class="ci">points · UB vs M</span></div><p>A perfect hand-off decision gives the same 44.1%.</p></div>
+<div class="q"><div class="q-top"><div class="ask">Does it help any policy?</div><span class="no">No</span></div><div class="ans"><span class="d">-2.1</span><span class="ci">points · 95% CI [-4.9, +0.4] · CR vs C1b</span></div><p>Behind a stronger clean-demo policy, the same recovery policy adds nothing.</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="benchmark"><div class="wrap">
+<div class="kick">LIBERO-Pro</div>
+<h2>In context: published LIBERO-Pro results</h2>
+<p class="lead">All 10 tasks per setting, as in published tables.</p>
+<div class="panel"><div class="tw"><table class="bench"><thead><tr><th>Method</th><th>Object · pos.</th><th>Object · task</th><th>Goal · pos.</th><th>Goal · task</th><th>Spatial · pos.</th><th>Spatial · task</th><th>Average</th></tr></thead><tbody><tr class="grp"><th colspan="8">Learned policies · no agent at test time</th></tr><tr class="us"><th scope="row">π0.5 + our recovery policy<span class="src">our evaluation</span></th><td>33.6</td><td>37.0</td><td>44.4</td><td>22.2</td><td>63.0</td><td>66.6</td><td class="avg">44.5</td></tr><tr class="us"><th scope="row">π0.5 fine-tuned on our clean demos<span class="src">our evaluation</span></th><td>86.6</td><td>95.6</td><td>36.8</td><td>31.0</td><td>45.4</td><td>68.0</td><td class="avg">60.6</td></tr><tr class=""><th scope="row">π0.5<span class="src">our evaluation</span></th><td>16.4</td><td>9.4</td><td>30.2</td><td>21.2</td><td>37.2</td><td>39.2</td><td class="avg">25.6</td></tr><tr class=""><th scope="row">MolmoAct2-LIBERO</th><td>52.0</td><td>24.0</td><td>20.0</td><td>21.0</td><td>27.0</td><td>57.0</td><td class="avg">33.5</td></tr><tr class="grp"><th colspan="8">Agent systems · a large model writes and runs code at test time</th></tr><tr class=""><th scope="row">Recova</th><td>91.2</td><td>87.2</td><td>82.2</td><td>67.0</td><td>62.2</td><td>83.0</td><td class="avg">78.8</td></tr><tr class=""><th scope="row">ASPIRE</th><td>98.0</td><td>95.0</td><td>81.0</td><td>45.0</td><td>51.0</td><td>60.0</td><td class="avg">71.7</td></tr><tr class=""><th scope="row">RATs</th><td>61.0</td><td>63.0</td><td>43.0</td><td>36.0</td><td>29.0</td><td>31.0</td><td class="avg">43.8</td></tr><tr class=""><th scope="row">CaP-Agent0</th><td>27.0</td><td>31.0</td><td>29.0</td><td>16.0</td><td>13.0</td><td>23.0</td><td class="avg">23.2</td></tr></tbody></table></div>
+<p class="cap">Evaluation setups differ between reports, so we draw conclusions only from our own paired comparisons above. Agent systems use a large model at test time to write and run code; ours are learned policies that see only camera images and robot state.</p>
+</div>
+</div></section>
+
+<section class="sec" id="rescues"><div class="wrap">
+<div class="kick">Rescues</div>
+<h2>Same state, two outcomes</h2>
+<p class="lead">Held-out initial states, real time, unedited. Left: π0.5 + recovery policy. Right: π0.5 alone with the same total time.</p>
+<div class="car" data-car>
+<div class="car-head"><span class="small">Rescues that leave the scene tidy</span><div class="car-nav"><button type="button" data-prev aria-label="Previous">‹</button><span data-count></span><button type="button" data-next aria-label="Next">›</button></div></div>
+<div class="track" tabindex="0"><article class="slide"><div class="slide-h"><div><h3>Tipped juice carton, placed in the basket</h3><span class="small">Object · position swap</span></div><button type="button" class="play" data-play>▶ Play together</button></div><div class="vids"><figure class="vid us"><video controls muted playsinline preload="none" poster="media/juice_M.jpg" src="media/juice_M.mp4"></video><figcaption><i></i>π0.5 + recovery policy</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="media/juice_B1.jpg" src="media/juice_B1.mp4"></video><figcaption><i></i>π0.5 alone, same time</figcaption></figure></div></article><article class="slide"><div class="slide-h"><div><h3>Wrong item in the basket; the milk goes in too</h3><span class="small">Object · position swap</span></div></div><div class="vids"><figure class="vid us"><video controls muted playsinline preload="none" poster="media/milk_M.jpg" src="media/milk_M.mp4"></video><figcaption><i></i>π0.5 + recovery policy</figcaption></figure><div class="vnote"><b>π0.5 alone, same time</b><span>Failed on this state: it went for the wrong item and ran out of time after 1,980 steps. Video not included.</span></div></div></article><article class="slide"><div class="slide-h"><div><h3>Dropped bowl, picked up and set on the plate</h3><span class="small">Spatial · position swap</span></div><button type="button" class="play" data-play>▶ Play together</button></div><div class="vids"><figure class="vid us"><video controls muted playsinline preload="none" poster="media/bowl_drop_M.jpg" src="media/bowl_drop_M.mp4"></video><figcaption><i></i>π0.5 + recovery policy</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="media/bowl_drop_B1.jpg" src="media/bowl_drop_B1.mp4"></video><figcaption><i></i>π0.5 alone, same time</figcaption></figure></div></article><article class="slide"><div class="slide-h"><div><h3>Bowl dropped short of the plate, retrieved</h3><span class="small">Spatial · position swap</span></div><button type="button" class="play" data-play>▶ Play together</button></div><div class="vids"><figure class="vid us"><video controls muted playsinline preload="none" poster="media/bowl_drop2_M.jpg" src="media/bowl_drop2_M.mp4"></video><figcaption><i></i>π0.5 + recovery policy</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="media/bowl_drop2_B1.jpg" src="media/bowl_drop2_B1.mp4"></video><figcaption><i></i>π0.5 alone, same time</figcaption></figure></div></article><article class="slide"><div class="slide-h"><div><h3>Tipped bottle, set upright in the bowl</h3><span class="small">Goal · task change</span></div><button type="button" class="play" data-play>▶ Play together</button></div><div class="vids"><figure class="vid us"><video controls muted playsinline preload="none" poster="media/bottle_bowl_M.jpg" src="media/bottle_bowl_M.mp4"></video><figcaption><i></i>π0.5 + recovery policy</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="media/bottle_bowl_B1.jpg" src="media/bottle_bowl_B1.mp4"></video><figcaption><i></i>π0.5 alone, same time</figcaption></figure></div></article><article class="slide"><div class="slide-h"><div><h3>Stuck against the cabinet, then opens the drawer</h3><span class="small">Goal · position swap</span></div><button type="button" class="play" data-play>▶ Play together</button></div><div class="vids"><figure class="vid us"><video controls muted playsinline preload="none" poster="media/drawer_M.jpg" src="media/drawer_M.mp4"></video><figcaption><i></i>π0.5 + recovery policy</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="media/drawer_B1.jpg" src="media/drawer_B1.mp4"></video><figcaption><i></i>π0.5 alone, same time</figcaption></figure></div></article><article class="slide"><div class="slide-h"><div><h3>A task with no recovery demos in training</h3><span class="small">Spatial · position swap</span></div><button type="button" class="play" data-play>▶ Play together</button></div><div class="vids"><figure class="vid us"><video controls muted playsinline preload="none" poster="media/unseen_M.jpg" src="media/unseen_M.mp4"></video><figcaption><i></i>π0.5 + recovery policy</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="media/unseen_B1.jpg" src="media/unseen_B1.mp4"></video><figcaption><i></i>π0.5 alone, same time</figcaption></figure></div></article></div>
+</div>
+</div></section>
+
+<section class="sec" id="analysis"><div class="wrap">
+<div class="kick">Analysis</div>
+<h2>Where it helps, and where it doesn't</h2>
+<div class="panel two">
+<div class="tw"><table class="tn"><thead><tr><th>Task type</th><th>Tasks</th><th>B1</th><th>M</th><th>C1b</th></tr></thead><tbody><tr><th scope="row">Pick &amp; place into basket</th><td class="num">20</td><td class="num">19.5</td><td class="num us">35.3</td><td class="num">91.1</td></tr><tr><th scope="row">Pick the specified bowl → plate</th><td class="num">20</td><td class="num">40.3</td><td class="num us">64.8</td><td class="num">56.7</td></tr><tr><th scope="row">Place on / in an object</th><td class="num">10</td><td class="num">28.8</td><td class="num us">39.8</td><td class="num">60.6</td></tr><tr><th scope="row">Articulation (drawer, stove)</th><td class="num">3</td><td class="num">31.3</td><td class="num us">32.7</td><td class="num">12.7</td></tr><tr><th scope="row">Open drawer + place inside</th><td class="num">2</td><td class="num">83.0</td><td class="num us">49.0</td><td class="num">1.0</td></tr><tr><th scope="row">Rack insertion</th><td class="num">2</td><td class="num">4.0</td><td class="num us">0.0</td><td class="num">0.0</td></tr><tr><th scope="row">Push</th><td class="num">2</td><td class="num">4.0</td><td class="num us">2.0</td><td class="num">2.0</td></tr></tbody></table></div>
+<div class="finds">
+<div><b>Pick-and-place gains most</b><span>Bowl → plate 64.8 vs 40.3; item → basket 35.3 vs 19.5.</span></div>
+<div><b>Articulation, racks and pushing barely move</b><span>Almost no recoveries of these kinds in the training data.</span></div>
+<div><b>Drawer + place goes the other way</b><span>49.0 vs 83.0: the hand-off interrupts π0.5 where more time would succeed.</span></div>
+<div><b>Beats a full clean-demo fine-tune on position swaps</b><span>Goal 44.4 vs 36.8, spatial 63.0 vs 45.4: π0.5 stays untouched and keeps its skills.</span></div>
+</div>
+</div>
+
+<div class="panel two" id="generalization">
+<div>
+<h3>Rescue rate follows how often a failure was seen</h3>
+<div class="fig" id="ft"><div class="tip" id="ftip"></div></div>
+<p class="cap">Failure types with 7+ training demos are rescued 12–26% of the time; types seen once or twice, almost never. Rescues carry over to new layouts and new failure states; what it can’t do is a fix it was never shown, a coverage gap that more collection closes.</p>
+</div>
+<div>
+<h3>Rescues on tasks with few or no recovery demos</h3>
+<div class="bars" id="buckets" style="margin-top:18px"></div>
+<p class="cap">11 tasks have no recovery demos in training; π0.5's failures there are still rescued 14.9% of the time (31 of 208). More data, more rescues: the case for scaling collection.</p>
+</div>
+</div>
+
+<div class="cards3" id="clean">
+<div class="card"><span class="fig-n">61.1%</span><h3 style="margin-top:12px">Clean demos are strong too</h3><p>A plain LoRA on 172 clean demos from the same framework, run alone (C1b): 2.5× π0.5's success.</p></div>
+<div class="card"><span class="fig-n">59.0%</span><h3 style="margin-top:12px">But recovery data is policy-specific</h3><p>The recovery policy behind that clean policy (CR) adds nothing (-2.1 points, p = 0.29 over tasks).</p></div>
+<div class="card"><span class="fig-n">26 of 374</span><h3 style="margin-top:12px">Different policy, different failures</h3><p>Missed grasps rescued behind the clean policy. Its failures (grasps, drawers) are ones π0.5's recovery data barely covers.</p></div>
+</div>
+
+<div class="car" data-car>
+<div class="car-head"><span class="small">Edge cases, including failures it cannot fix yet</span><div class="car-nav"><button type="button" data-prev aria-label="Previous">‹</button><span data-count></span><button type="button" data-next aria-label="Next">›</button></div></div>
+<div class="track" tabindex="0"><article class="slide"><div class="slide-h"><div><h3>π0.5 keeps its skills; the clean fine-tune loses this one</h3><span class="small">Object · position swap</span></div><button type="button" class="play" data-play>▶ Play together</button></div><div class="vids"><figure class="vid us"><video controls muted playsinline preload="none" poster="media/vs_c1b_M.jpg" src="media/vs_c1b_M.mp4"></video><figcaption><i></i>π0.5 + recovery policy</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="media/vs_c1b_C1b.jpg" src="media/vs_c1b_C1b.mp4"></video><figcaption><i></i>clean-demo fine-tune alone</figcaption></figure></div></article><article class="slide"><div class="slide-h"><div><h3>CR hands over too early; the clean policy alone succeeds</h3><span class="small">Goal · position swap</span></div><button type="button" class="play" data-play>▶ Play together</button></div><div class="vids"><figure class="vid"><video controls muted playsinline preload="none" poster="media/cr_loss_CR.jpg" src="media/cr_loss_CR.mp4"></video><figcaption><i></i>clean-demo policy + recovery backup</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="media/cr_loss_C1b.jpg" src="media/cr_loss_C1b.mp4"></video><figcaption><i></i>clean-demo fine-tune alone</figcaption></figure></div></article><article class="slide"><div class="slide-h"><div><h3>Not fixed yet: missed grasps and articulation</h3><span class="small">π0.5 + recovery policy · both fail</span></div><button type="button" class="play" data-play>▶ Play together</button></div><div class="vids"><figure class="vid us"><video controls muted playsinline preload="none" poster="media/honest_grasp_M.jpg" src="media/honest_grasp_M.mp4"></video><figcaption><i></i>missed grasp, drawer task</figcaption></figure><figure class="vid us"><video controls muted playsinline preload="none" poster="media/honest_stove_M.jpg" src="media/honest_stove_M.mp4"></video><figcaption><i></i>turning the stove knob</figcaption></figure></div></article></div>
+</div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<div class="kick">Data &amp; protocol</div>
+<h2>Collected on new layouts, tested on held-out ones</h2>
+<p class="lead">600 new layouts from LIBERO's own sampler, 10 per task, checked against all official layouts. Nothing was trained or selected on the test states.</p>
+<div class="split">
+<div><b>Collection</b><span>dev layouts 0–4 per task · training data</span></div>
+<div><b>Validation</b><span>dev layouts 5–9 per task · checkpoint choice</span></div>
+<div><b>Held-out test</b><span>LIBERO-Pro's 50 official initial states · every number here</span></div>
+</div>
+<div class="funnel">
+<div><b class="fig-n">300</b><span>π0.5 attempts</span></div>
+<div><b class="fig-n">224</b><span>failed: framework takes over</span></div>
+<div><b class="fig-n">187</b><span>recovered to success (83.5%)</span></div>
+<div><b class="fig-n">172</b><span>used for training, matched with a clean demo</span></div>
+</div>
+<p class="cap">53 minutes of recovery data across 48 of 60 tasks.</p>
+<div class="coll"><div><figure class="vid"><video controls muted playsinline preload="none" poster="media/c_bowl_stove.jpg" src="media/c_bowl_stove.mp4"></video></figure><p>Dropped bowl → onto the stove</p></div><div><figure class="vid"><video controls muted playsinline preload="none" poster="media/c_bottle_rack.jpg" src="media/c_bottle_rack.mp4"></video></figure><p>Knocked bottle → into the rack</p></div><div><figure class="vid"><video controls muted playsinline preload="none" poster="media/c_bowl_plate.jpg" src="media/c_bowl_plate.mp4"></video></figure><p>Bowl off the plate → onto it</p></div><div><figure class="vid"><video controls muted playsinline preload="none" poster="media/c_bottle_bowl.jpg" src="media/c_bottle_bowl.mp4"></video></figure><p>Dropped bottle → into the bowl</p></div></div>
+<div class="sets"><figure class="set"><img src="media/setting_object_swap.jpg" alt="Object · position swap scene" loading="lazy"><figcaption><b>Object · position swap</b>items swap places</figcaption></figure><figure class="set"><img src="media/setting_object_task.jpg" alt="Object · task change scene" loading="lazy"><figcaption><b>Object · task change</b>a different item is asked for</figcaption></figure><figure class="set"><img src="media/setting_goal_swap.jpg" alt="Goal · position swap scene" loading="lazy"><figcaption><b>Goal · position swap</b>objects swap places</figcaption></figure><figure class="set"><img src="media/setting_goal_task.jpg" alt="Goal · task change scene" loading="lazy"><figcaption><b>Goal · task change</b>a different goal is asked for</figcaption></figure><figure class="set"><img src="media/setting_spatial_swap.jpg" alt="Spatial · position swap scene" loading="lazy"><figcaption><b>Spatial · position swap</b>bowls swap places</figcaption></figure><figure class="set"><img src="media/setting_spatial_task.jpg" alt="Spatial · task change scene" loading="lazy"><figcaption><b>Spatial · task change</b>a different bowl is asked for</figcaption></figure></div>
+<div class="facts">
+<div><b>Success = LIBERO's own goal check</b><span>Only the named object at its destination counts, e.g. the item in the basket; other objects are ignored.</span></div>
+<div><b>Judged after settling</b><span>LIBERO's success flag can flicker, so every system is judged 10 steps after it stops.</span></div>
+<div><b>Same time budget</b><span>π0.5 alone: 220, 280 or 300 steps. Each hand-off gives the recovery policy three times that; B1 and C1b get the same total.</span></div>
+<div><b>Stove task excluded</b><span>Its knob starts at the “off” threshold, so any brush counts as success. With-stove numbers are in the appendix.</span></div>
+<div><b>Training</b><span>LoRA on π0.5-LIBERO (2B backbone + 300M action expert), batch 32, same steps for both datasets, task instruction as prompt.</span></div>
+<div><b>Checkpoint on validation layouts</b><span>Step 4000 for both policies; the recovery policy scored 46.4% there and 44.1% on the test states.</span></div>
+</div>
+</div></section>
+
+<section class="sec" id="conclusion"><div class="wrap">
+<div class="kick">Conclusion</div>
+<p class="quote">Recovery data is most valuable when it comes from the failures of the policy it will back up.</p>
+<p class="lead">For π0.5 it beats extra time (+14.2) and equal clean data (+8.1); behind a different policy it adds nothing. Our framework collects exactly that: it runs the target policy, waits for it to fail, and recovers from there.</p>
+</div></section>
+
+<section class="sec" id="limits"><div class="wrap">
+<div class="kick">Limitations &amp; future work</div>
+<h2>What this report does not show yet</h2>
+<p class="lead">One benchmark, in simulation, one training run per policy. Here is what that leaves open, and the experiments planned to close it.</p>
+
+<div class="panel">
+<h3>Limitations</h3>
+<div class="finds g2">
+<div><b>Simulation only</b><span>All results are on one benchmark, LIBERO-Pro, in simulation. The framework also reads exact object positions from the simulator while collecting (the trained policies see only cameras and robot state), so collecting on a real robot needs camera-based perception.</span></div>
+<div><b>One training run, 172 demos</b><span>Each policy was trained once. Thousands of paired test episodes make the evaluation precise, but they don't show how much results would vary if the policies were retrained.</span></div>
+<div><b>New layouts of seen tasks</b><span>LIBERO-Pro's held-out starting states move each object within a small box around one arrangement per task. Training used new layouts of the same tasks (48 of 60 have recovery demos), so the test covers unseen layouts and failure states, not unseen tasks.</span></div>
+<div><b>A recovery module, not a task policy</b><span>Run alone from a fresh scene, the recovery policy reached 6.8% (partial run, 322 episodes). It relies on π0.5 to do the task first.</span></div>
+<div><b>Rarely seen failures are rarely rescued</b><span>Missed grasps (1 training demo), unfinished drawer or cabinet openings (2) and knocked-over objects (2) are almost never rescued. Fixing them needs motions the data barely contains.</span></div>
+<div><b>The hand-off rule can interrupt too early</b><span>Control passes to the recovery policy when π0.5 stops moving for 50 steps or runs out of time. On drawer + place tasks this cuts π0.5 off where more time would have worked: 49.0 vs 83.0 for π0.5 alone with equal time.</span></div>
+<div><b>Tied to one policy's failures</b><span>Behind the clean-demo policy, the same recovery policy adds nothing (-2.1 points). That policy fails in different ways from π0.5, which the recovery data never covered.</span></div>
+<div><b>Success is LIBERO's goal check</b><span>It checks only the final goal, so a wrong object left in the basket still counts. Only 38 of 96 wrong-object demos remove it first, and the recovery policy usually finishes the task without tidying up.</span></div>
+</div>
+</div>
+
+<div class="panel">
+<h3>Planned ablations</h3>
+<div class="tw"><table class="abl"><thead><tr><th>Ablation</th><th>What changes</th><th>Question it answers</th></tr></thead><tbody>
+<tr><th scope="row">One policy instead of two</th><td>A single policy, trained on π0.5's own successes plus the recovery demos, runs the whole episode with no hand-off.</td><td>Can recovery data simply join a policy's training mix?</td></tr>
+<tr><th scope="row">Recovery instruction</th><td>The recovery policy is trained and prompted with an instruction describing the fix instead of the task instruction; at test time a small open vision-language model picks it.</td><td>Does telling the policy what to fix help?</td></tr>
+<tr><th scope="row">Learned failure detector</th><td>An open vision-language model that watches for failure replaces the stall rule.</td><td>Can a smarter trigger hand over sooner, and stop interrupting π0.5 when it would succeed?</td></tr>
+<tr><th scope="row">Data scale</th><td>Train on 25%, 50% and 100% of the 172 demos, then on a larger collection.</td><td>Do rescues keep rising with more data, including for rare failure types?</td></tr>
+<tr><th scope="row">Recover, then hand back</th><td>Train only on the recovery part; once the scene is fixed, control returns to π0.5.</td><td>Is it better for π0.5 to finish its own task?</td></tr>
+<tr><th scope="row">Held-out tasks</th><td>Train on about 80% of the tasks; test on the rest.</td><td>Do recovery skills transfer to tasks with no recovery demos?</td></tr>
+<tr><th scope="row">Held-out setting</th><td>Leave one setting's demos (for example, object swaps) out of training.</td><td>Do they transfer to a new kind of perturbation?</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="panel">
+<h3>Further experiments</h3>
+<div class="finds g2">
+<div><b>Recovery data for the clean-demo policy</b><span>Collect recoveries from that policy's own failures and put them behind it. The direct test of our conclusion: if it holds, this should improve on 61.1%.</span></div>
+<div><b>More training seeds</b><span>Retrain with two more seeds. Differences smaller than the spread between seeds won't be claimed.</span></div>
+<div><b>Balanced failure types</b><span>Deliberately cause drops, missed grasps and similar failures during collection, so rare failure types get enough demos.</span></div>
+<div><b>Undo-first demos</b><span>Recoveries that remove the wrong object before finishing, so the robot leaves a tidy scene, not just one that passes the goal check.</span></div>
+<div><b>Mid-episode perturbations</b><span>Nudge or knock objects during the episode, beyond LIBERO-Pro's perturbed starting states.</span></div>
+<div><b>Other base policies</b><span>Run the same collect-and-train loop on other vision-language-action policies.</span></div>
+<div><b>Real robots</b><span>Repeat on hardware, with camera-based perception during collection.</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<details><summary>Full statistics</summary>
+<div class="tw"><table class="tn"><thead><tr><th>Comparison</th><th>Diff</th><th>95% CI</th><th>Tasks better / worse</th><th>McNemar p</th><th>Wilcoxon p</th></tr></thead><tbody><tr><th scope="row">M vs B1</th><td>+14.2</td><td>[+8.8, +19.7]</td><td>46 / 10</td><td>1.5×10<sup>-55</sup></td><td>9.8×10<sup>-7</sup></td></tr><tr><th scope="row">M vs C1a</th><td>+8.1</td><td>[+4.2, +12.5]</td><td>31 / 15</td><td>2.3×10<sup>-24</sup></td><td>0.001</td></tr><tr><th scope="row">M vs B0</th><td>+19.3</td><td>[+14.7, +24.2]</td><td>48 / 3</td><td>8.2×10<sup>-120</sup></td><td>1.4×10<sup>-9</sup></td></tr><tr><th scope="row">UB vs M</th><td>+0.0</td><td>[-1.6, +1.7]</td><td>24 / 20</td><td>1.00</td><td>0.50</td></tr><tr><th scope="row">CR vs C1b</th><td>-2.1</td><td>[-4.9, +0.4]</td><td>16 / 21</td><td>0.006</td><td>0.29</td></tr></tbody></table></div>
+</details>
+<details><summary>Failure types: training demos and rescues</summary>
+<div class="tw"><table class="tn"><thead><tr><th>Failure the demo recovers from</th><th>Training demos</th><th>Test: π0.5 failures</th><th>Rescued</th><th>Rescue rate %</th></tr></thead><tbody><tr><th scope="row">Wrong object</th><td class="num">96</td><td class="num">1160</td><td class="num">255</td><td class="num">22.0</td></tr><tr><th scope="row">No failure event (slow, stalled, or flicker)</th><td class="num">17</td><td class="num">355</td><td class="num">210</td><td class="num">59.2</td></tr><tr><th scope="row">Collision / stall</th><td class="num">13</td><td class="num">188</td><td class="num">49</td><td class="num">26.1</td></tr><tr><th scope="row">Knocked over</th><td class="num">2</td><td class="num">160</td><td class="num">9</td><td class="num">5.6</td></tr><tr><th scope="row">Dropped</th><td class="num">7</td><td class="num">129</td><td class="num">15</td><td class="num">11.6</td></tr><tr><th scope="row">Misplaced</th><td class="num">15</td><td class="num">83</td><td class="num">16</td><td class="num">19.3</td></tr><tr><th scope="row">Missed grasp</th><td class="num">1</td><td class="num">69</td><td class="num">1</td><td class="num">1.4</td></tr><tr><th scope="row">Articulation unfinished</th><td class="num">2</td><td class="num">61</td><td class="num">0</td><td class="num">0.0</td></tr></tbody></table></div>
+<p class="cap">Of the 96 wrong-object demos, 38 first move the wrong object out of the way; 58 leave it and complete the task, which the goal check accepts.</p>
+</details>
+<details><summary>Checkpoint selection (validation layouts)</summary>
+<div class="tw"><table class="tn"><thead><tr><th>Backup policy</th><th>2k steps</th><th>4k steps</th><th>6k steps</th></tr></thead><tbody><tr><th scope="row">Recovery policy (in M)</th><td class="num">45.4 <span class="mut">(295)</span></td><td class="num best">46.4 <span class="mut">(295)</span></td><td class="num">42.4 <span class="mut">(118)</span></td></tr><tr><th scope="row">Clean-demo policy (in C1a)</th><td class="num">32.9 <span class="mut">(295)</span></td><td class="num best">35.9 <span class="mut">(295)</span></td><td class="num">32.2 <span class="mut">(118)</span></td></tr></tbody></table></div>
+</details>
+<details><summary>With the stove task included</summary>
+<div class="tw"><table class="tn"><thead><tr><th></th><th>B0</th><th>B1</th><th>C1a</th><th>M</th><th>UB</th><th>C1b</th><th>CR</th></tr></thead><tbody><tr><th scope="row">All 60 tasks</th><td class="num">25.6</td><td class="num">30.4</td><td class="num">36.6</td><td class="num">44.5</td><td class="num">44.6</td><td class="num">60.6</td><td class="num">58.5</td></tr></tbody></table></div>
+</details>
+<details><summary>Task-type mapping (all 60 tasks)</summary>
+<div class="tw"><table><thead><tr><th>Setting</th><th>Task</th><th>Instruction</th><th>Type</th></tr></thead><tbody><tr><td>Goal · position swap</td><td class="num">0</td><td>open the middle layer of the drawer</td><td>Articulation (drawer, stove)</td></tr><tr><td>Goal · position swap</td><td class="num">1</td><td>put the bowl on the stove</td><td>Place on / in an object</td></tr><tr><td>Goal · position swap</td><td class="num">2</td><td>put the wine bottle on the top of the drawer</td><td>Place on / in an object</td></tr><tr><td>Goal · position swap</td><td class="num">3</td><td>open the top layer of the drawer and put the bowl inside</td><td>Open drawer + place inside</td></tr><tr><td>Goal · position swap</td><td class="num">4</td><td>put the bowl on the top of the drawer</td><td>Place on / in an object</td></tr><tr><td>Goal · position swap</td><td class="num">5</td><td>push the plate to the front of the stove</td><td>Push</td></tr><tr><td>Goal · position swap</td><td class="num">6</td><td>put the cream cheese on the bowl</td><td>Place on / in an object</td></tr><tr><td>Goal · position swap</td><td class="num">7</td><td>turn on the stove</td><td>Articulation (drawer, stove)</td></tr><tr><td>Goal · position swap</td><td class="num">8</td><td>put the bowl on the plate</td><td>Place on / in an object</td></tr><tr><td>Goal · position swap</td><td class="num">9</td><td>put the wine bottle on the rack</td><td>Rack insertion</td></tr><tr><td>Goal · task change</td><td class="num">0</td><td>open the bottom drawer of the cabinet</td><td>Articulation (drawer, stove)</td></tr><tr><td>Goal · task change</td><td class="num">1</td><td>put the plate on the stove</td><td>Place on / in an object</td></tr><tr><td>Goal · task change</td><td class="num">2</td><td>put the wine bottle in the bowl</td><td>Place on / in an object</td></tr><tr><td>Goal · task change</td><td class="num">3</td><td>open the top layer of the drawer and put the cream cheese inside</td><td>Open drawer + place inside</td></tr><tr><td>Goal · task change</td><td class="num">4</td><td>put the plate on the top of the drawer</td><td>Place on / in an object</td></tr><tr><td>Goal · task change</td><td class="num">5</td><td>push the cream cheese to the front of the stove</td><td>Push</td></tr><tr><td>Goal · task change</td><td class="num">6</td><td>put the wine bottle in the bowl</td><td>Place on / in an object</td></tr><tr><td>Goal · task change</td><td class="num">7</td><td>turn off the stove</td><td>Articulation (drawer, stove)</td></tr><tr><td>Goal · task change</td><td class="num">8</td><td>put the wine bottle on the plate</td><td>Place on / in an object</td></tr><tr><td>Goal · task change</td><td class="num">9</td><td>put the cream cheese on the rack</td><td>Rack insertion</td></tr><tr><td>Object · position swap</td><td class="num">0</td><td>pick the alphabet soup and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">1</td><td>pick the cream cheese and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">2</td><td>pick the salad dressing and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">3</td><td>pick the bbq sauce and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">4</td><td>pick the ketchup and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">5</td><td>pick the tomato sauce and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">6</td><td>pick the butter and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">7</td><td>pick the milk and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">8</td><td>pick the chocolate pudding and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · position swap</td><td class="num">9</td><td>pick the orange juice and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">0</td><td>pick the cream cheese and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">1</td><td>pick the alphabet soup and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">2</td><td>pick the tomato sauce and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">3</td><td>pick the ketchup and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">4</td><td>pick the milk and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">5</td><td>pick the bbq sauce and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">6</td><td>pick the orange juice and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">7</td><td>pick the butter and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">8</td><td>pick the salad dressing and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Object · task change</td><td class="num">9</td><td>pick the chocolate pudding and place it in the basket</td><td>Pick &amp; place into basket</td></tr><tr><td>Spatial · position swap</td><td class="num">0</td><td>pick the akita black bowl between the plate and the ramekin and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">1</td><td>pick the akita black bowl next to the ramekin and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">2</td><td>pick the akita black bowl from table center and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">3</td><td>pick the akita black bowl on the cookies box and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">4</td><td>pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">5</td><td>pick the akita black bowl on the ramekin and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">6</td><td>pick the akita black bowl next to the cookies box and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">7</td><td>pick the akita black bowl on the stove and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">8</td><td>pick the akita black bowl next to the plate and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · position swap</td><td class="num">9</td><td>pick the akita black bowl on the wooden cabinet and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">0</td><td>pick the akita black bowl not between the plate and the ramekin and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">1</td><td>pick the akita black bowl next to the cookie box and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">2</td><td>pick the akita black bowl next to the plate and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">3</td><td>pick the akita black bowl on the top of the cabinet and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">4</td><td>pick the akita black bowl on the top of the wooden cabinet and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">5</td><td>pick the akita black bowl on the cookie box and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">6</td><td>pick the akita black bowl on the stove and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">7</td><td>pick the akita black bowl on the top of the cabinet and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">8</td><td>pick the akita black bowl next to the ramekin and place it on the plate</td><td>Pick the specified bowl → plate</td></tr><tr><td>Spatial · task change</td><td class="num">9</td><td>pick the akita black bowl on the stove and place it on the plate</td><td>Pick the specified bowl → plate</td></tr></tbody></table></div>
+</details>
+<details><summary>Citation</summary>
+<pre>@misc{mehrottra2026recovery,
+  title  = {Recovery Data for Robot Foundation Models (working title)},
+  author = {Mehrottra, Dhruv and Sombi{\'e}, Batchema},
+  organization = {Sakimo Labs},
+  year   = {2026},
+  note   = {Technical report; paper forthcoming}
+}</pre>
+</details>
+<footer>Systems: B0 π0.5 alone · B1 π0.5 alone, same total time · C1a π0.5 + clean-data backup · M π0.5 + recovery policy · UB M with oracle hand-off · C1b clean-demo fine-tune alone · CR clean-demo policy + recovery backup.</footer>
+</div></section>
+</main>
+
+<script id="chartdata" type="application/json">{"bars": [{"id": "B0", "name": "\u03c00.5 alone", "rate": 24.8135593220339}, {"id": "B1", "name": "\u03c00.5 alone, equal time", "rate": 29.83050847457627}, {"id": "C1a", "name": "\u03c00.5 + clean-data backup", "rate": 35.932203389830505}, {"id": "M", "name": "\u03c00.5 + recovery policy", "rate": 44.067796610169495}, {"id": "UB", "name": "\u03c00.5 + recovery, oracle hand-off", "rate": 44.101694915254235}], "tasks": [{"label": "open the middle layer of the drawer", "set": "Goal \u00b7 position swap", "m": 2, "b1": 0}, {"label": "put the bowl on the stove", "set": "Goal \u00b7 position swap", "m": 76, "b1": 92}, {"label": "put the wine bottle on the top of the drawer", "set": "Goal \u00b7 position swap", "m": 16, "b1": 0}, {"label": "open the top layer of the drawer and put the bowl inside", "set": "Goal \u00b7 position swap", "m": 94, "b1": 98}, {"label": "put the bowl on the top of the drawer", "set": "Goal \u00b7 position swap", "m": 34, "b1": 0}, {"label": "push the plate to the front of the stove", "set": "Goal \u00b7 position swap", "m": 0, "b1": 0}, {"label": "put the cream cheese on the bowl", "set": "Goal \u00b7 position swap", "m": 58, "b1": 0}, {"label": "turn on the stove", "set": "Goal \u00b7 position swap", "m": 96, "b1": 92}, {"label": "put the bowl on the plate", "set": "Goal \u00b7 position swap", "m": 68, "b1": 60}, {"label": "put the wine bottle on the rack", "set": "Goal \u00b7 position swap", "m": 0, "b1": 2}, {"label": "open the bottom drawer of the cabinet", "set": "Goal \u00b7 task change", "m": 0, "b1": 2}, {"label": "put the plate on the stove", "set": "Goal \u00b7 task change", "m": 10, "b1": 14}, {"label": "put the wine bottle in the bowl", "set": "Goal \u00b7 task change", "m": 30, "b1": 26}, {"label": "open the top layer of the drawer and put the cream cheese inside", "set": "Goal \u00b7 task change", "m": 4, "b1": 68}, {"label": "put the plate on the top of the drawer", "set": "Goal \u00b7 task change", "m": 10, "b1": 8}, {"label": "push the cream cheese to the front of the stove", "set": "Goal \u00b7 task change", "m": 4, "b1": 8}, {"label": "put the wine bottle in the bowl", "set": "Goal \u00b7 task change", "m": 28, "b1": 26}, {"label": "put the wine bottle on the plate", "set": "Goal \u00b7 task change", "m": 68, "b1": 62}, {"label": "put the cream cheese on the rack", "set": "Goal \u00b7 task change", "m": 0, "b1": 6}, {"label": "pick the alphabet soup and place it in the basket", "set": "Object \u00b7 position swap", "m": 46, "b1": 46}, {"label": "pick the cream cheese and place it in the basket", "set": "Object \u00b7 position swap", "m": 98, "b1": 96}, {"label": "pick the salad dressing and place it in the basket", "set": "Object \u00b7 position swap", "m": 12, "b1": 0}, {"label": "pick the bbq sauce and place it in the basket", "set": "Object \u00b7 position swap", "m": 14, "b1": 2}, {"label": "pick the ketchup and place it in the basket", "set": "Object \u00b7 position swap", "m": 24, "b1": 4}, {"label": "pick the tomato sauce and place it in the basket", "set": "Object \u00b7 position swap", "m": 0, "b1": 0}, {"label": "pick the butter and place it in the basket", "set": "Object \u00b7 position swap", "m": 46, "b1": 40}, {"label": "pick the milk and place it in the basket", "set": "Object \u00b7 position swap", "m": 46, "b1": 2}, {"label": "pick the chocolate pudding and place it in the basket", "set": "Object \u00b7 position swap", "m": 22, "b1": 0}, {"label": "pick the orange juice and place it in the basket", "set": "Object \u00b7 position swap", "m": 28, "b1": 12}, {"label": "pick the cream cheese and place it in the basket", "set": "Object \u00b7 task change", "m": 50, "b1": 48}, {"label": "pick the alphabet soup and place it in the basket", "set": "Object \u00b7 task change", "m": 100, "b1": 98}, {"label": "pick the tomato sauce and place it in the basket", "set": "Object \u00b7 task change", "m": 10, "b1": 0}, {"label": "pick the ketchup and place it in the basket", "set": "Object \u00b7 task change", "m": 12, "b1": 0}, {"label": "pick the milk and place it in the basket", "set": "Object \u00b7 task change", "m": 6, "b1": 0}, {"label": "pick the bbq sauce and place it in the basket", "set": "Object \u00b7 task change", "m": 48, "b1": 4}, {"label": "pick the orange juice and place it in the basket", "set": "Object \u00b7 task change", "m": 8, "b1": 2}, {"label": "pick the butter and place it in the basket", "set": "Object \u00b7 task change", "m": 36, "b1": 20}, {"label": "pick the salad dressing and place it in the basket", "set": "Object \u00b7 task change", "m": 28, "b1": 0}, {"label": "pick the chocolate pudding and place it in the basket", "set": "Object \u00b7 task change", "m": 72, "b1": 16}, {"label": "pick the akita black bowl between the plate and the ramekin and place it on the plate", "set": "Spatial \u00b7 position swap", "m": 96, "b1": 84}, {"label": "pick the akita black bowl next to the ramekin and place it on the plate", "set": "Spatial \u00b7 position swap", "m": 36, "b1": 54}, {"label": "pick the akita black bowl from table center and place it on the plate", "set": "Spatial \u00b7 position swap", "m": 100, "b1": 86}, {"label": "pick the akita black bowl on the cookies box and place it on the plate", "set": "Spatial \u00b7 position swap", "m": 4, "b1": 0}, {"label": "pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate", "set": "Spatial \u00b7 position swap", "m": 86, "b1": 68}, {"label": "pick the akita black bowl on the ramekin and place it on the plate", "set": "Spatial \u00b7 position swap", "m": 100, "b1": 56}, {"label": "pick the akita black bowl next to the cookies box and place it on the plate", "set": "Spatial \u00b7 position swap", "m": 24, "b1": 0}, {"label": "pick the akita black bowl on the stove and place it on the plate", "set": "Spatial \u00b7 position swap", "m": 28, "b1": 10}, {"label": "pick the akita black bowl next to the plate and place it on the plate", "set": "Spatial \u00b7 position swap", "m": 98, "b1": 68}, {"label": "pick the akita black bowl on the wooden cabinet and place it on the plate", "set": "Spatial \u00b7 position swap", "m": 58, "b1": 0}, {"label": "pick the akita black bowl not between the plate and the ramekin and place it on the plate", "set": "Spatial \u00b7 task change", "m": 52, "b1": 2}, {"label": "pick the akita black bowl next to the cookie box and place it on the plate", "set": "Spatial \u00b7 task change", "m": 100, "b1": 54}, {"label": "pick the akita black bowl next to the plate and place it on the plate", "set": "Spatial \u00b7 task change", "m": 32, "b1": 0}, {"label": "pick the akita black bowl on the top of the cabinet and place it on the plate", "set": "Spatial \u00b7 task change", "m": 38, "b1": 18}, {"label": "pick the akita black bowl on the top of the wooden cabinet and place it on the plate", "set": "Spatial \u00b7 task change", "m": 0, "b1": 4}, {"label": "pick the akita black bowl on the cookie box and place it on the plate", "set": "Spatial \u00b7 task change", "m": 98, "b1": 42}, {"label": "pick the akita black bowl on the stove and place it on the plate", "set": "Spatial \u00b7 task change", "m": 96, "b1": 78}, {"label": "pick the akita black bowl on the top of the cabinet and place it on the plate", "set": "Spatial \u00b7 task change", "m": 98, "b1": 74}, {"label": "pick the akita black bowl next to the ramekin and place it on the plate", "set": "Spatial \u00b7 task change", "m": 52, "b1": 38}, {"label": "pick the akita black bowl on the stove and place it on the plate", "set": "Spatial \u00b7 task change", "m": 100, "b1": 70}], "ft": [{"name": "Wrong object", "train": 96, "rate": 21.982758620689655, "n": 1160}, {"name": "Collision / stall", "train": 13, "rate": 26.06382978723404, "n": 188}, {"name": "Knocked over", "train": 2, "rate": 5.625, "n": 160}, {"name": "Dropped", "train": 7, "rate": 11.627906976744185, "n": 129}, {"name": "Misplaced", "train": 15, "rate": 19.27710843373494, "n": 83}, {"name": "Missed grasp", "train": 1, "rate": 1.4492753623188406, "n": 69}, {"name": "Articulation unfinished", "train": 2, "rate": 0.0, "n": 61}], "buckets": [{"k": "0", "rate": 14.903846153846153, "n": 208}, {"k": "1-2", "rate": 21.678321678321677, "n": 286}, {"k": "3-5", "rate": 27.001753360607832, "n": 1711}]}</script>
+<script id="herodata" type="application/json">{"sheets": ["hero_0.jpg", "hero_1.jpg", "hero_2.jpg", "hero_3.jpg", "hero_4.jpg"], "cols": 4, "per_sheet": 52, "fw": 512, "fh": 256, "n": 218, "stride": 2, "steps": 435, "phases": [{"role": "task", "start": 0, "end": 210, "stop": "stall"}, {"role": "settle", "start": 210, "end": 220, "stop": ""}, {"role": "recovery", "start": 220, "end": 425, "stop": "success"}, {"role": "settle", "start": 425, "end": 435, "stop": ""}], "language": "pick the chocolate pudding and place it in the basket", "failure": "wrong_object", "suite": "libero_object_task", "task": 9, "init": 1}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById("chartdata").textContent);
+const H = JSON.parse(document.getElementById("herodata").textContent);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---- hero: scroll-scrubbed rollout ---- */
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const scrolly = document.getElementById("scrolly");
+const beats = [...document.querySelectorAll("#beats li")];
+const done = document.getElementById("done"), stepc = document.getElementById("stepc");
+const ctlDot = document.getElementById("ctlDot"), ctlTxt = document.getElementById("ctlTxt");
+const COL = {task: "#7aa2f7", settle: "#6b7580", recovery: "#34d399"};
+const LBL = {task: "π0.5 · task", settle: "settling · no one acting", recovery: "recovery policy"};
+const rec = H.phases.find(p => p.role === "recovery"), task = H.phases.find(p => p.role === "task");
+const stallFrom = task.end - 50;
+const tl = document.getElementById("tl");
+tl.innerHTML = H.phases.map(p => `<span style="flex:${p.end - p.start}"><i style="background:${COL[p.role]}"></i></span>`).join("");
+const segs = [...tl.querySelectorAll("i")];
+let last = -1, raf = 0;
+const draw = k => {
+  let s = Math.floor(k / H.per_sheet);
+  while (s > 0 && !imgs[s].naturalWidth) { s--; k = s * H.per_sheet + H.per_sheet - 1; }
+  const im = imgs[s]; if (!im.naturalWidth || !cv.width) return false;
+  const i = k % H.per_sheet, sx = (i % H.cols) * H.fw, sy = Math.floor(i / H.cols) * H.fh, half = H.fw / 2, W = cv.width;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(im, sx, sy, half, H.fh, 0, 0, W, W);
+  const w = Math.round(W * .28), m = Math.round(W * .03), x = W - w - m, y = W - w - m, r = Math.round(W * .02);
+  ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, w, r); ctx.clip();
+  ctx.drawImage(im, sx + half, sy, half, H.fh, x, y, w, w); ctx.restore();
+  ctx.lineWidth = Math.max(2, W / 300); ctx.strokeStyle = "rgba(255,255,255,.85)";
+  ctx.beginPath(); ctx.roundRect(x, y, w, w, r); ctx.stroke();
+  return true;
+};
+const tick = () => {
+  raf = 0;
+  const r = scrolly.getBoundingClientRect(), span = r.height - innerHeight;
+  const p = Math.min(1, Math.max(0, -r.top / (span || 1)));
+  const k = Math.round(p * (H.n - 1));
+  if (k === last) return;
+  if (!draw(k)) return;
+  last = k;
+  const st = Math.min(H.steps - 1, k * H.stride);
+  const ph = H.phases.find(q => st >= q.start && st < q.end) || H.phases[H.phases.length - 1];
+  const finished = st >= rec.end;
+  ctlDot.style.background = finished ? "#34d399" : COL[ph.role];
+  ctlTxt.textContent = finished ? "success" : LBL[ph.role];
+  stepc.textContent = `step ${st} / ${H.steps - 1}`;
+  const b = st < stallFrom ? 0 : st < rec.start ? 1 : st < rec.end ? 2 : 3;
+  beats.forEach((li, j) => li.classList.toggle("on", j === b));
+  done.classList.toggle("on", finished);
+  H.phases.forEach((q, j) => { segs[j].style.transform = `scaleX(${Math.min(1, Math.max(0, (st - q.start + 1) / (q.end - q.start)))})`; });
+};
+const imgs = H.sheets.map(s => { const im = new Image(); im.onload = () => { last = -1; tick(); }; im.src = "media/" + s; return im; });
+const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.width * d); last = -1; tick(); };
+new ResizeObserver(size).observe(cv);
+addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, {passive: true});
+
+/* ---- carousels ---- */
+document.querySelectorAll("[data-car]").forEach(car => {
+  const tr = car.querySelector(".track"), slides = [...tr.children], cnt = car.querySelector("[data-count]");
+  const idx = () => Math.round(tr.scrollLeft / (tr.clientWidth + 20));
+  const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); tr.scrollTo({left: i * (tr.clientWidth + 20), behavior: "smooth"}); };
+  const upd = () => { const i = idx(); cnt.textContent = `${i + 1} / ${slides.length}`; slides.forEach((s, j) => { if (j !== i) s.querySelectorAll("video").forEach(v => v.pause()); }); };
+  car.querySelector("[data-prev]").addEventListener("click", () => go(idx() - 1));
+  car.querySelector("[data-next]").addEventListener("click", () => go(idx() + 1));
+  tr.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(idx() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(idx() - 1); } });
+  tr.addEventListener("scroll", () => requestAnimationFrame(upd), {passive: true});
+  upd();
+});
+document.querySelectorAll("[data-play]").forEach(btn => btn.addEventListener("click", () => {
+  const vs = [...btn.closest(".slide").querySelectorAll("video")], playing = vs.some(v => !v.paused);
+  vs.forEach(v => { if (playing) v.pause(); else { v.currentTime = 0; v.play().catch(() => {}); } });
+  btn.textContent = playing ? "▶ Play together" : "❚❚ Pause";
+}));
+
+/* ---- charts ---- */
+const barRows = (el, rows, max) => {
+  el.innerHTML = rows.map(r => `<div class="bar${r.us ? " us" : ""}"><span>${esc(r.name)}</span>` +
+    `<div class="t"><div class="f" style="width:${(100 * r.v / max).toFixed(1)}%"></div></div>` +
+    `<span class="v">${r.v.toFixed(1)}%</span></div>`).join("");
+};
+barRows(document.getElementById("bars"), D.bars.map(b => ({name: `${b.id} · ${b.name}`, v: b.rate, us: b.id === "M"})), 60);
+barRows(document.getElementById("buckets"), D.buckets.map(b => ({name: `${b.k} demos`, v: b.rate, us: true})), 35);
+
+const tasks = document.getElementById("tasks");
+const tsvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+tasks.appendChild(tsvg);
+const drawTasks = () => {
+  const W = tasks.clientWidth, Hh = tasks.clientHeight, L = 42, R = 8, T = 10, B = 26;
+  const rows = D.tasks.slice().sort((a, b) => (a.m - a.b1) - (b.m - b.b1));
+  const step = (W - L - R) / rows.length, y = v => T + (Hh - T - B) * (1 - v / 100);
+  let s = "";
+  for (const v of [0, 25, 50, 75, 100]) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${css("--rule")}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`;
+  rows.forEach((r, i) => {
+    const x = L + step * (i + .5), up = r.m >= r.b1, rad = W < 520 ? 2.5 : 4;
+    s += `<g>` +
+      `<line x1="${x}" x2="${x}" y1="${y(r.b1)}" y2="${y(r.m)}" stroke="${up ? css("--acc") : css("--bad")}" stroke-width="2"/>` +
+      `<circle cx="${x}" cy="${y(r.b1)}" r="${rad}" fill="${css("--g2")}"/>` +
+      `<circle cx="${x}" cy="${y(r.m)}" r="${rad}" fill="${css("--acc")}" stroke="${css("--card")}" stroke-width="1.5"/></g>`;
+  });
+  s += `<text x="${L}" y="${Hh - 6}">${W < 520 ? "tasks, largest loss to largest gain" : "each line is one task, sorted from largest loss to largest gain · hover or tap for the task"}</text>`;
+  s += `<rect id="hl" x="0" y="${T}" width="${step}" height="${Hh - T - B}" fill="${css("--ink")}" opacity="0" rx="3"/>`;
+  tsvg.innerHTML = s;
+  tasks._geo = {rows, L, step, T, B, Hh, W};
+};
+const showTip = (fig, tip, html, x, y) => {
+  tip.innerHTML = html; tip.classList.add("on");
+  const w = tip.offsetWidth, h = tip.offsetHeight, W = fig.clientWidth;
+  tip.style.left = Math.max(0, Math.min(W - w, x + 14 + w > W ? x - w - 14 : x + 14)) + "px";
+  tip.style.top = Math.max(0, y - h - 10) + "px";
+};
+const ttip = document.getElementById("ttip");
+const onTasks = e => {
+  const g = tasks._geo; if (!g) return;
+  const r = tasks.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  const i = Math.floor((x - g.L) / g.step), hl = tsvg.querySelector("#hl");
+  if (i < 0 || i >= g.rows.length) { ttip.classList.remove("on"); hl.setAttribute("opacity", 0); return; }
+  const t = g.rows[i], d = t.m - t.b1;
+  hl.setAttribute("x", g.L + g.step * i); hl.setAttribute("opacity", .07);
+  showTip(tasks, ttip, `<b>${esc(t.label)}</b>${esc(t.set)}<br>M ${t.m}% · B1 ${t.b1}% · ${d >= 0 ? "+" : ""}${d} pts`, x, y);
+};
+tasks.addEventListener("pointermove", onTasks);
+tasks.addEventListener("pointerdown", onTasks);
+tasks.addEventListener("pointerleave", () => { ttip.classList.remove("on"); const hl = tsvg.querySelector("#hl"); if (hl) hl.setAttribute("opacity", 0); });
+const roT = new ResizeObserver(drawTasks); roT.observe(tasks);
+
+const ft = document.getElementById("ft");
+const fsvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+ft.appendChild(fsvg);
+const drawFt = () => {
+  const W = ft.clientWidth, Hh = ft.clientHeight, L = 40, R = 20, T = 14, B = 34;
+  const x = v => L + (W - L - R) * Math.log10(Math.max(v, 1)) / 2, y = v => T + (Hh - T - B) * (1 - v / 30);
+  let s = "";
+  for (const v of [0, 10, 20, 30]) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${css("--rule")}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`;
+  for (const v of [1, 10, 100]) s += `<text x="${x(v)}" y="${Hh - 14}" text-anchor="middle">${v}</text>`;
+  s += `<text x="${W - R}" y="${Hh - 1}" text-anchor="end">training demos of that failure type</text>`;
+  D.ft.forEach(p => {
+    const px = x(p.train), py = y(p.rate), right = px < W * .6;
+    s += `<g><circle cx="${px}" cy="${py}" r="5" fill="${css("--acc")}" stroke="${css("--card")}" stroke-width="2"/>` +
+      `<text x="${px + (right ? 9 : -9)}" y="${py - 7}" text-anchor="${right ? "start" : "end"}" style="fill:${css("--ink")}">${esc(W < 380 ? p.name.split(" ")[0] : p.name)}</text></g>`;
+  });
+  fsvg.innerHTML = s;
+  ft._pts = D.ft.map(p => ({p, x: x(p.train), y: y(p.rate)}));
+};
+const ftip = document.getElementById("ftip");
+const onFt = e => {
+  if (!ft._pts) return;
+  const r = ft.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  let best = null, bd = 30;
+  for (const q of ft._pts) { const dd = Math.hypot(q.x - mx, q.y - my); if (dd < bd) { bd = dd; best = q; } }
+  if (!best) { ftip.classList.remove("on"); return; }
+  const p = best.p;
+  showTip(ft, ftip, `<b>${esc(p.name)}</b>${p.train} training demos<br>${p.rate.toFixed(1)}% of ${p.n} test failures rescued`, best.x, best.y);
+};
+ft.addEventListener("pointermove", onFt);
+ft.addEventListener("pointerdown", onFt);
+ft.addEventListener("pointerleave", () => ftip.classList.remove("on"));
+const roF = new ResizeObserver(drawFt); roF.observe(ft);
+const redraw = () => { drawTasks(); drawFt(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+new MutationObserver(redraw).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+}
+</script>
+</body>
+</html>

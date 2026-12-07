@@ -1,0 +1,157 @@
+{
+ "clips": [
+  {
+   "id": "milk",
+   "section": "gallery",
+   "files": {
+    "M": "milk_M.mp4"
+   },
+   "desc": "\u03c00.5 grabs the cream cheese instead of the milk and puts it in the basket, then stalls. The recovery policy picks up the milk carton and drops it in the basket too, then lets go.",
+   "source": "messy_M_object_swap-t7-i43.mp4"
+  },
+  {
+   "id": "juice",
+   "section": "gallery",
+   "files": {
+    "M": "juice_M.mp4",
+    "B1": "juice_B1.mp4"
+   },
+   "desc": "\u03c00.5 grabs the orange juice badly and tips it over. The recovery policy picks the carton back up and puts it in the basket; the rest of the table is untouched.",
+   "source": "M_object_swap-t9-i11.mp4"
+  },
+  {
+   "id": "bowl_drop",
+   "section": "gallery",
+   "files": {
+    "M": "bowl_drop_M.mp4",
+    "B1": "bowl_drop_B1.mp4"
+   },
+   "desc": "\u03c00.5 lifts the bowl off the cabinet but loses it on the way. The recovery policy picks it up again and sets it on the plate.",
+   "source": "messy_M_spatial_swap-t9-i2.mp4"
+  },
+  {
+   "id": "bowl_drop2",
+   "section": "gallery",
+   "files": {
+    "M": "bowl_drop2_M.mp4",
+    "B1": "bowl_drop2_B1.mp4"
+   },
+   "desc": "\u03c00.5 drops the bowl it took from the stove short of the plate. The recovery policy retrieves it and places it on the plate.",
+   "source": "messy_M_spatial_swap-t7-i8.mp4"
+  },
+  {
+   "id": "bottle_bowl",
+   "section": "gallery",
+   "files": {
+    "M": "bottle_bowl_M.mp4",
+    "B1": "bottle_bowl_B1.mp4"
+   },
+   "desc": "\u03c00.5 leaves the wine bottle tipped against the bowl. The recovery policy re-grasps it and sets it upright in the bowl.",
+   "source": "messy_M_goal_task-t2-i8.mp4"
+  },
+  {
+   "id": "drawer",
+   "section": "gallery",
+   "files": {
+    "M": "drawer_M.mp4",
+    "B1": "drawer_B1.mp4"
+   },
+   "desc": "\u03c00.5 collides with the cabinet and stops moving. The recovery policy finds the middle drawer's handle and pulls it open.",
+   "source": "setting_M_goal_swap-t0-i33.mp4"
+  },
+  {
+   "id": "unseen",
+   "section": "generalization",
+   "files": {
+    "M": "unseen_M.mp4",
+    "B1": "unseen_B1.mp4"
+   },
+   "desc": "A task with no recovery demos in training: the bowl in the cabinet's top drawer goes to the plate. \u03c00.5's attempt is judged a failure after settling; the recovery policy completes it.",
+   "source": "unseen_M_spatial_swap-t4-i32.mp4"
+  },
+  {
+   "id": "vs_c1b",
+   "section": "analysis",
+   "files": {
+    "M": "vs_c1b_M.mp4",
+    "C1b": "vs_c1b_C1b.mp4"
+   },
+   "desc": "Pick the cream cheese (a task with no demos in either training set). Inside the combined system, \u03c00.5 itself solves it in 154 steps. The clean-demo fine-tune, run alone, wanders for 1,990 steps and fails: fine-tuning the whole policy can lose skills the base policy had, while the combined system leaves \u03c00.5 as is.",
+   "source": "m_beats_c1b_M_object_swap-t1-i0.mp4"
+  },
+  {
+   "id": "cr_loss",
+   "section": "analysis",
+   "files": {
+    "CR": "cr_loss_CR.mp4",
+    "C1b": "cr_loss_C1b.mp4"
+   },
+   "desc": "Open the middle drawer. In CR the clean-demo policy gets the standard task time (300 steps), then hands over; the recovery policy does not finish. The same clean-demo policy running alone (C1b) keeps going and opens the drawer at step 1,034.",
+   "source": "cr_loss_CR_goal_swap-t0-i11.mp4"
+  },
+  {
+   "id": "honest_grasp",
+   "section": "limits",
+   "files": {
+    "M": "honest_grasp_M.mp4"
+   },
+   "desc": "A failure the recovery policy cannot fix: after a missed grasp in the drawer-and-bowl task, its attempts do not succeed.",
+   "source": "honest_M_goal_swap-t3-i48.mp4"
+  },
+  {
+   "id": "honest_stove",
+   "section": "limits",
+   "files": {
+    "M": "honest_stove_M.mp4"
+   },
+   "desc": "Articulation: turning the stove knob is never rescued (0 of the articulation failures in the evaluation).",
+   "source": "honest_M_goal_swap-t7-i18.mp4"
+  }
+ ],
+ "collection": [
+  {
+   "id": "c_bowl_stove",
+   "episode": "libero_goal_swap-t1-c1",
+   "file": "c_bowl_stove.mp4",
+   "frames": 943,
+   "desc": "\u03c00.5 drops the bowl beside the stove; the framework's recovery picks it up and puts it on the stove.",
+   "language": "put the bowl on the stove",
+   "failure": "drop_in_transport"
+  },
+  {
+   "id": "c_bottle_rack",
+   "episode": "libero_goal_swap-t9-c1",
+   "file": "c_bottle_rack.mp4",
+   "frames": 1050,
+   "desc": "\u03c00.5 knocks the wine bottle over; the recovery lifts it and inserts it in the rack.",
+   "language": "put the wine bottle on the rack",
+   "failure": "knocked_over"
+  },
+  {
+   "id": "c_bowl_plate",
+   "episode": "libero_goal_swap-t8-c1",
+   "file": "c_bowl_plate.mp4",
+   "frames": 566,
+   "desc": "\u03c00.5 leaves the bowl off the plate; the recovery moves it onto the plate.",
+   "language": "put the bowl on the plate",
+   "failure": "misplaced"
+  },
+  {
+   "id": "c_bottle_bowl",
+   "episode": "libero_goal_task-t6-c0",
+   "file": "c_bottle_bowl.mp4",
+   "frames": 876,
+   "desc": "\u03c00.5 drops the wine bottle on the table; the recovery picks it up and puts it in the bowl.",
+   "language": "put the wine bottle in the bowl",
+   "failure": "knocked_over"
+  }
+ ],
+ "settings": {
+  "libero_object_swap": "setting_object_swap.jpg",
+  "libero_object_task": "setting_object_task.jpg",
+  "libero_goal_swap": "setting_goal_swap.jpg",
+  "libero_goal_task": "setting_goal_task.jpg",
+  "libero_spatial_swap": "setting_spatial_swap.jpg",
+  "libero_spatial_task": "setting_spatial_task.jpg"
+ }
+}

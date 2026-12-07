@@ -1,0 +1,47 @@
+{
+ "sheets": [
+  "hero_0.jpg",
+  "hero_1.jpg",
+  "hero_2.jpg",
+  "hero_3.jpg",
+  "hero_4.jpg"
+ ],
+ "cols": 4,
+ "per_sheet": 52,
+ "fw": 512,
+ "fh": 256,
+ "n": 218,
+ "stride": 2,
+ "steps": 435,
+ "phases": [
+  {
+   "role": "task",
+   "start": 0,
+   "end": 210,
+   "stop": "stall"
+  },
+  {
+   "role": "settle",
+   "start": 210,
+   "end": 220,
+   "stop": ""
+  },
+  {
+   "role": "recovery",
+   "start": 220,
+   "end": 425,
+   "stop": "success"
+  },
+  {
+   "role": "settle",
+   "start": 425,
+   "end": 435,
+   "stop": ""
+  }
+ ],
+ "language": "pick the chocolate pudding and place it in the basket",
+ "failure": "wrong_object",
+ "suite": "libero_object_task",
+ "task": 9,
+ "init": 1
+}
